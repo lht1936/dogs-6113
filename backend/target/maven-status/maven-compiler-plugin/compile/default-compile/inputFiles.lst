@@ -1,0 +1,10 @@
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/repository/RecognitionRecordRepository.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/entity/User.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/VoiceRecognitionApplication.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/repository/UserRepository.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/entity/RecognitionRecord.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/service/FileStorageService.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/controller/VoiceRecognitionController.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/service/UserService.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/service/RecognitionService.java
+/Users/linhongting/Documents/dogs-6113/backend/src/main/java/com/voicerec/service/SpeechRecognitionService.java

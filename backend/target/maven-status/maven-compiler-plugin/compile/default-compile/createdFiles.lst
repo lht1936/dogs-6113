@@ -1,0 +1,9 @@
+com/voicerec/entity/RecognitionRecord.class
+com/voicerec/entity/User.class
+com/voicerec/VoiceRecognitionApplication.class
+com/voicerec/repository/RecognitionRecordRepository.class
+com/voicerec/repository/UserRepository.class
+com/voicerec/controller/VoiceRecognitionController.class
+com/voicerec/service/UserService.class
+com/voicerec/service/FileStorageService.class
+com/voicerec/service/RecognitionService.class
