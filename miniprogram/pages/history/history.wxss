@@ -1,0 +1,72 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.records-list {
+  padding-top: 20rpx;
+}
+
+.record-item {
+  position: relative;
+}
+
+.record-item:active {
+  background-color: #f8f8f8;
+}
+
+.record-header {
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 16rpx;
+}
+
+.record-time {
+  color: #999999;
+}
+
+.record-content {
+  min-height: 60rpx;
+}
+
+.result-text {
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #333333;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.record-footer {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.loading-more,
+.no-more {
+  padding: 40rpx;
+  text-align: center;
+}

@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="user-info-card card">
+    <view class="flex flex-between">
+      <view class="text-muted">今日剩余次数</view>
+      <view class="text-primary">
+        <text class="remaining-count">{{userInfo?.remainingCount || 0}}</text>
+        <text class="text-small"> / {{userInfo?.dailyLimit || 3}}</text>
+      </view>
+    </view>
+    <view class="flex flex-between mt-20">
+      <view class="text-small text-muted">额外次数: {{userInfo?.extraCount || 0}}</view>
+      <view class="text-small text-muted">累计识别: {{userInfo?.totalCount || 0}} 次</view>
+    </view>
+  </view>
+
+  <view class="recording-area card">
+    <view class="recording-container flex flex-center flex-column">
+      <view 
+        class="record-btn {{isRecording ? 'recording' : ''}}"
+        bindtouchstart="startRecording"
+        bindtouchend="stopRecording"
+      >
+        <view class="record-inner"></view>
+        <view class="record-wave" wx:if="{{isRecording}}"></view>
+      </view>
+      
+      <view class="recording-hint">
+        <text wx:if="{{!isRecording}}">按住录音，松开结束</text>
+        <text wx:elif="{{isRecording}}">录音中... {{recordingTime}}s</text>
+      </view>
+      
+      <view class="recording-tips text-small text-muted">
+        建议录音时长5-60秒，支持普通话识别
+      </view>
+    </view>
+  </view>
+
+  <view class="result-card card" wx:if="{{hasResult}}">
+    <view class="result-header flex flex-between">
+      <view class="result-title">识别结果</view>
+      <view class="result-actions">
+        <view class="action-btn" bindtap="copyResult">复制</view>
+        <view class="action-btn" bindtap="clearResult">清除</view>
+      </view>
+    </view>
+    
+    <view class="result-content">
+      <view wx:if="{{resultStatus === 'success'}}">
+        <text class="result-text">{{resultText}}</text>
+      </view>
+      <view wx:elif="{{resultStatus === 'failed'}}">
+        <text class="result-text text-danger">识别失败，请重试</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="share-hint-card card" wx:if="{{userInfo?.remainingCount <= 0}}">
+    <view class="share-hint-content">
+      <view class="share-icon">🎁</view>
+      <view class="share-text">今日次数已用完</view>
+      <view class="share-desc text-small text-muted">分享小程序给好友，可获得额外识别次数</view>
+      <button class="share-btn" open-type="share">立即分享</button>
+    </view>
+  </view>
+</view>
+
+<view class="loading-mask" wx:if="{{showLoading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">{{loadingText}}</view>
+  </view>
+</view>

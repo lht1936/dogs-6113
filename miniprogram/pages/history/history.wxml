@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="empty-state" wx:if="{{records.length === 0 && !loading}}">
+    <view class="empty-icon">📝</view>
+    <view class="empty-text">暂无识别记录</view>
+    <view class="empty-desc">快去语音识别页面开始体验吧</view>
+  </view>
+
+  <view class="records-list" wx:else>
+    <view 
+      class="record-item card" 
+      wx:for="{{records}}" 
+      wx:key="id"
+      bindtap="copyRecord"
+      data-index="{{index}}"
+    >
+      <view class="record-header flex flex-between">
+        <view class="record-time text-small text-muted">
+          {{item.createdAt}}
+        </view>
+        <view class="record-status text-small {{item.status === 'success' ? 'text-success' : item.status === 'failed' ? 'text-danger' : 'text-warning'}}">
+          {{item.status === 'success' ? '识别成功' : item.status === 'failed' ? '识别失败' : '处理中'}}
+        </view>
+      </view>
+      
+      <view class="record-content">
+        <view wx:if="{{item.status === 'success' && item.resultText}}" class="result-text">
+          {{item.resultText}}
+        </view>
+        <view wx:elif="{{item.status === 'failed'}}" class="result-text text-danger">
+          识别失败: {{item.errorMessage || '未知错误'}}
+        </view>
+        <view wx:else class="result-text text-muted">
+          处理中...
+        </view>
+      </view>
+      
+      <view class="record-footer flex flex-between">
+        <view class="copy-hint text-small text-muted">点击复制</view>
+        <view class="copy-icon text-primary text-small">📋</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading && records.length > 0}}">
+    <text class="text-muted text-small">加载中...</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && records.length > 0}}">
+    <text class="text-muted text-small">没有更多了</text>
+  </view>
+</view>
